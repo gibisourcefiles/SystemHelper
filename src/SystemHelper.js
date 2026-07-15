@@ -164,6 +164,120 @@
 
     };
 
+
+    //--------------------------------------------------------------------------
+    // Utility Functions
+    //--------------------------------------------------------------------------
+
+    /**
+     * Waits for the specified duration.
+     *
+     * @param {number} ms Milliseconds.
+     * @returns {Promise<void>}
+     */
+    System.sleep = function (ms) {
+
+        ms = Number(ms);
+
+        if (Number.isNaN(ms) || ms < 0) {
+            ms = 0;
+        }
+
+        return new Promise(function (resolve) {
+            window.setTimeout(resolve, ms);
+        });
+
+    };
+
+    /**
+     * Returns true if the value is a string.
+     *
+     * @param {*} value
+     * @returns {boolean}
+     */
+    System.isString = function (value) {
+
+        return typeof value === 'string';
+
+    };
+
+    /**
+     * Returns true if the value is a function.
+     *
+     * @param {*} value
+     * @returns {boolean}
+     */
+    System.isFunction = function (value) {
+
+        return typeof value === 'function';
+
+    };
+
+    /**
+     * Returns true if the value is a jQuery object.
+     *
+     * @param {*} value
+     * @returns {boolean}
+     */
+    System.isJQuery = function (value) {
+
+        return !!(
+            value &&
+            value.jquery &&
+            value.length !== undefined
+        );
+
+    };
+
+    /**
+     * Returns true if the value is a DOM element.
+     *
+     * Cross-frame compatible.
+     *
+     * @param {*} value
+     * @returns {boolean}
+     */
+    System.isElement = function (value) {
+
+        return !!(
+            value &&
+            value.nodeType === 1
+        );
+
+    };
+
+    /**
+     * Throws a formatted System error.
+     *
+     * @param {string} message
+     * @throws {Error}
+     */
+    function throwError(message) {
+
+        throw new Error(
+            System.config.logPrefix + ' ' + message
+        );
+
+    }
+
+    /**
+     * Merges user options with defaults.
+     *
+     * @param {Object} defaults
+     * @param {Object} options
+     * @returns {Object}
+     */
+    function resolveOptions(defaults, options) {
+
+        return $.extend(
+            {},
+            defaults,
+            options || {}
+        );
+
+    }
+
+
     //--------------------------------------------------------------------------
     // Initialization
     //--------------------------------------------------------------------------
